@@ -1,0 +1,241 @@
+\documentclass[12pt]{article}
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[hidelinks]{hyperref}
+\include{code_template}
+\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+
+\begin{document}
+
+\begin{titlepage}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} % Defines a new command for the horizontal lines, change thickness here
+
+\center % Center everything on the page
+ 
+%----------------------------------------------------------------------------------------
+%	HEADING SECTIONS
+%----------------------------------------------------------------------------------------
+
+\textsc{\LARGE Uppsala University}\\[1.5cm] % Name of your university/college
+\includegraphics[scale=.1]{Uppsala_University_seal_svg.png}\\[1cm] % Include a department/university logo - this will require the graphicx package
+\textsc{\Large Secure computer systems 1}\\[0.5cm] % Major heading such as course name
+\textsc{\large 1DT072}\\[0.5cm] % Minor heading such as course title
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+\HRule \\[0.4cm]
+{ \huge \bfseries Lab 2 - Group 7}\\[0.4cm] % Title of your document
+\HRule \\[1.5cm]
+ 
+%----------------------------------------------------------------------------------------
+%	AUTHOR SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}{0.6\textwidth}
+\begin{flushleft} \large
+\emph{Authors:}\\
+Benjamin \textsc{Nettervik}\\
+Calvin \textsc{Koch}\\
+Jonathan \textsc{Kamph}\\
+Vincent \textsc{Kastberg}\\
+Yafiet \textsc{Kidane}\\
+\end{flushleft}
+
+\end{minipage}\\[2cm]
+
+% If you don't want a supervisor, uncomment the two lines below and remove the section above
+%\Large \emph{Author:}\\
+%John \textsc{Smith}\\[3cm] % Your name
+
+%----------------------------------------------------------------------------------------
+%	DATE SECTION
+%----------------------------------------------------------------------------------------
+{\large \today}\\[2cm] % Date, change the \today to a set date if you want to be precise
+
+\vfill % Fill the rest of the page with whitespace
+
+\end{titlepage}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Task 1: Malware}
+
+In July 2019 the German radio stations BR and NDR uncover how hackers professionally spy on businesses all over the world:  "Winnti: Attacking the Heart of the German Industry"Links to an external site.. Among others, targets were companies listed at the German stock market index DAX, which is a so-called blue chipLinks to an external site. index. This means the listed companies have a reputation for quality, reliability, and profit stability. (Source Wikipedia: DAXLinks to an external site.)
+
+Further resources of differing technical detail:
+
+Nmap Script to scan for Winnti infectionsLinks to an external site. by Thyssenkrupp
+Winnti - More than just a gameLinks to an external site.Open this document with ReadSpeaker docReader Links to an external site. by Kaspersky Lab in 2013
+Winnti AnalysisLinks to an external site.Open this document with ReadSpeaker docReader Links to an external site. by Novetta
+Burning UmbrellaLinks to an external site.Open this document with ReadSpeaker docReader Links to an external site. by Threat Research Group at ProtectWise
+
+\subsection{} \label{1a}
+What is the effect of the malware Winnti, technically? Explain what happens when a computer is infected.
+
+\subsection{} \label{1b}
+What are the attacker(s) motivation(s) and what was the effect on society when the attack hit? How did it affect people other than those whose computers were infected? Describe two scenarios.
+
+\subsection{} \label{1c}
+How did the malware Winnti spread? Describe the methods, technically (if you can, describe more than one method).
+
+\subsection{} \label{1d - HG}
+How can the malware Winnti be detected? Which mistakes did the attacker(s) do that led to detection of the malware? Describe at least two (significant) mistakes (from the attacker’s point of view).
+
+\section{Task 2: Denial-of-service attack}
+
+\subsection{}
+
+\section{Task 3: Authentication}
+
+\subsection{}
+
+The program uses the /usr/share/dict/words \cite{usr} text file for our available words. We then generate indexes equal to our specified name amount. So if we are interested in creating a password of four words, we generate four numbers between $0 \le n \le |L| -1$ where n is our random number and $|L|$ denoted how many different words we have access to. We then use the index with our available list to find what words they correspond to. We then combine these n words into one string that becomes our new password.
+\newline
+
+Two example runs:
+
+\begin{itemize}
+\item How many words long would you like your new password?: 4\\
+Lopez linking persist degeneration\\
+4 RANDOM words from word list of  99171  words\\
+Entropy: 66.3905227315805 bits\\
+You need 11.150207227088682  RANDOM characters in [a-zA-Z0-9] to get the same entropy
+
+\item How many words long would you like your new password?: 8\\
+Marcus Menkent's Prometheus's February shlocky deformations choreographer's crunchy\\
+8 RANDOM words from word list of  99171  words\\
+Entropy: 132.781045463161 bits\\
+You need 22.300414454177364  RANDOM characters in [a-zA-Z0-9] to get the same entropy.
+\end{itemize}
+
+
+\lstinputlisting[
+    style=mystyle,
+    language=Python,
+    breaklines=true,
+    breakatwhitespace=true,
+    numbers=left,
+    basicstyle=\ttfamily\small
+    ]{code3a.py}
+
+\subsection{}
+
+We are making the assumtions that:
+\begin{enumerate}
+    \item We are only using [a-zA-Z0-9]
+    \item The three shift presses are a part of the 10 key presses. 
+\end{enumerate}
+
+To calculate the entropy we want to calculate the amount of combinations available. We know that four of the symbols has to be one of the symbols [a-z0-9] and the other three has to be one of the [A-Z] symbols. Meaning if we knew where those shift presses were, we would have an entropy of $\log_2(36^4 * 26^3)$. Since we do not, we have to respect that each of the uppercase letters could be in any of the seven positions. Three elements in our total of seven gives us $\binom{3}{7} = 35$  different combinations. Meaning the entropy is: $\log_2(35*36^4 * 26^3)$.
+
+
+\subsection{}
+
+
+
+
+
+\subsubsection{}
+
+Some of the details of the certificate:
+
+\begin{itemize}
+\item Subject distinguish name: The associated email.
+\item Certificate type: The specific type. In this case S/MIME.
+\item Issuer distinguished name: The identification of the certificate authority. The issuer is Hellenic Academic and Research Institutions.
+\item Algorithm: Cryptography standard used.
+\item Serial number: Id number.
+\item Valid from / to: How long the specific certificate is valid. Ours is two years.
+\end{itemize}
+
+\subsubsection{}
+
+To be able to send an encrypted email we would like if the others side also could decrypt it. Meaning if we are sending an encrypted message to somebody else, we would like to make use of their public key. Since then only the recipient could decrypt the message we encrypted with the help of their public key. But for this we need access to the others public key. We acquire this through the signed email using our own certificate. Without the public key we would not know how the message should be encrypted. So we use the signed email together with our signature to exchange what is needed. So we then can send our messages.
+
+\subsubsection{}
+
+It is more convenient to use an email program since it has a much easier time interacting with  things like the certificates. Since they can store all private info closer to be able to more directly make use of it. If we do not make use of an email program it most likely will not make it impossible. But it could be that without a program to be able to get these certificates, we will have a harder time using S/MIME since it require these keys and signatures.
+
+
+
+\section{Task 4: Access Control}
+\subsection{Program For Writing to a File}
+To solve the task, a program in Python was written. The program consists of three parts: one function \textit{get\_rw\_perms(...)}, which uses \textit{try-except} blocks to catch any \textit{PermissionError}s in order to detect if the user has read and write access to a given file or not (starting on line 4 in listing \ref{code4}); a section where the file "google\_docs.txt" is attempted to be opened and written to using console inputs from the user (starting on line 27 in listing \ref{code4}); and a section where the same file is attempted to be accessed in order to print its content into the console (starting on line 37 in listing \ref{code4}). The program uses the \textit{get\_rw\_perms(...)} function at the beginning and the end of the program to print the permissions of the user at those moments. A text file named "google\_docs.txt" needs to be present in the same directory as the code file itself in order for the program to run without issues.
+
+\lstinputlisting[style=mystyle, 
+language=Python, 
+label=code4,
+caption=Python program: writing to a file from console input.]
+{code4.py}
+
+
+By manipulating the file access privileges of the user during different scenarios in Windows 11, we got an understanding of how Windows 11 handles the TOCTTOU (time of check to time of use) problem. 
+
+When running the program with full read and write privileges, the inputted text is successfully written onto the text file without any errors, as can be seen in listing \ref{output1}. 
+
+
+\lstinputlisting[
+style=console_output, 
+label=output1,
+caption=Output when running the code in listing \ref{code4} on Windows 11 with full permission; a standard and successful execution.]
+{console_output/output1.txt}
+
+When changing the user's permissions to deny writing to that text document, after already opening the document, but before the user submits text through the console, the resulting console output differed. It can be seen in the console output (in listing \ref{output2}) that read and write permission were allowed when initially running the program. However, even though the permissions were altered, the user's input was still written into the document, without any errors. Since the file was already opened when changing the write permission, this most likely means that Windows 11 provides access to a file according to the user's permissions when it is initially opened, and does not update the access while a file is open. This would mean that Windows 11 only checks a user's permissions when initially opening a file. We can see that this is the case, because the permissions after closing the file are changed where the write permission is now denied, as can be seen in the console output. 
+
+\lstinputlisting[
+style=console_output, 
+label=output2,
+caption=Output when running the code in listing \ref{code4} on Windows 11 and denying the user's write permissions right before inputting a string.]
+{console_output/output2.txt}
+
+A different result occurs when running the program with no write permission at all. It can be seen in the console output (in listing \ref{output3}) that the write permission is initially denied, and when trying to open the file it results in a permission exception, showing that it is not possible to write to the text document. Additionally, trying to read document is successful and it contains the same text string that was inputted according to listing \ref{output2}. 
+
+\lstinputlisting[
+style=console_output, 
+label=output3,
+caption=Output when running the code in listing \ref{code4} on Windows 11 without write permission.]
+{console_output/output3.txt}
+
+When trying to delete the file after opening it for writing, a Windows 11 \textit{EBUSY} error appears, stating the following: \textit{Error: EBUSY: resource busy or locked, unlink 'c:} \textbackslash \textit{Users} \textbackslash [...] \textbackslash \textit{google\_docs.txt'}. This means that Windows 11 does not grant permission to delete a file if it is currently in use. 
+
+\subsection{}
+The same tests were run on a virtual machine (using Oracle VirtualBox) running the operating system Kali, and the results were different. 
+
+When running a standard execution of the code in listing \ref{code4} with full access to the text document, the exact same outcome occurred compared to doing it in Windows 11 (as can be observed in listing \ref{output1} and \ref{output4}). This is also the case when removing the write permission right before submitting a string in the console (as can be observed in listing \ref{output2} and \ref{output5}). 
+
+\lstinputlisting[
+style=console_output, 
+label=output4,
+caption=Output when running the code in listing \ref{code4} on Kali with full permission; a standard and successful execution.]
+{console_output/output4.txt}
+
+\lstinputlisting[
+style=console_output, 
+label=output5,
+caption=Output when running the code in listing \ref{code4} on Kali and denying the user's write permissions right before inputting a string.]
+{console_output/output5.txt}
+
+Where the similarities end, comparing Kali to Windows 11, is when trying to delete the opened text document during runtime. Unlike Windows 11, Kali does let the user delete a text documents while it is opened. As seen in listing \ref{output6}, this resulted in a \textit{FileNotFoundError} (meaning that there did not exist a file with the file path given as an argument to the \textit{open(...)} function), in turn terminating the process preemptively. Note that this only occurred when trying to read the deleted text document, after the write access had concluded. Even though the document had been deleted, the program did not crash and the OS did let the user to continue with inputting a text string into the console. However, when submitting that text string, no file was written to. When restoring the deleted document, it does not contain the text string that was submitted while the document was deleted.
+
+\lstinputlisting[
+style=console_output, 
+label=output6,
+caption=Output when running the code in listing \ref{code4} on Kali and deleting the text document while it is open.]
+{console_output/output6.txt}
+
+
+It was observed that the access control in Windows 11 and Kali is very similar. Both operating systems seem to only check the permissions of a file when it is initially trying to be accessed. This means that while a user has a file open, they can not have their permissions to that file retracted retroactively; if that was to be attempted, it would only happen after the file is closed. The main difference found was that Windows 11 does not let a user delete an opened file, while Kali does let the user delete opened files, which could lead to undefined behavior. 
+
+
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+\end{document}
